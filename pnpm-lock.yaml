@@ -408,9 +408,6 @@ importers:
 
     packages/logger:
         dependencies:
-            '@restura/core':
-                specifier: workspace:^
-                version: link:../core
             pino:
                 specifier: ^10.3.1
                 version: 10.3.1
@@ -418,6 +415,9 @@ importers:
                 specifier: ^13.1.3
                 version: 13.1.3
         devDependencies:
+            '@restura/core':
+                specifier: workspace:*
+                version: link:../core
             tsup:
                 specifier: ^8.5.1
                 version: 8.5.1(jiti@2.6.1)(postcss@8.5.32)(tsx@4.21.0)(typescript@5.9.3)(yaml@2.9.1)
