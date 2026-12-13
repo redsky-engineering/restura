@@ -1,11 +1,12 @@
 import fs from 'fs';
 import path, { resolve } from 'path';
 import tmp from 'tmp';
-import { createGenerator, type Config } from 'ts-json-schema-generator';
+import type { Config } from 'ts-json-schema-generator';
 import { logger } from '../../logger/logger.js';
 import { restura } from '../restura.js';
 import { ResturaSchema } from '../schemas/resturaSchema.js';
 import type { ValidationDictionary } from '../validators/requestValidator.js';
+import IndexedSchemaGenerator from './IndexedSchemaGenerator.js';
 import { buildRouteSchema } from './schemaGeneratorUtils.js';
 
 /**
@@ -52,7 +53,7 @@ export default function customTypeValidationGenerator(
 		tsconfig: path.join(process.cwd(), 'tsconfig.json'),
 		skipTypeCheck: true
 	};
-	const generator = createGenerator(config);
+	const generator = IndexedSchemaGenerator.fromConfig(config);
 
 	customInterfaceNames.forEach((item) => {
 		try {
