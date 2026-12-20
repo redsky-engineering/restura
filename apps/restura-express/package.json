@@ -6,7 +6,7 @@
 	"type": "module",
 	"scripts": {
 		"test": "echo \"Todo: add tests\"",
-		"dev": "pnpm -w build && tsc && node ./dist/app.js",
+		"dev": "pnpm -w build && tsc && node --env-file=.env ./dist/app.js",
 		"devTsx": "pnpm -w build && tsx ./src/app.ts",
 		"lint": "eslint src",
 		"startDevDockerDb": "docker compose -f docker-compose.local.yaml up -d"

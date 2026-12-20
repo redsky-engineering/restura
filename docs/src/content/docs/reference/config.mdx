@@ -24,7 +24,7 @@ This is the most basic configuration file.
 
 export const basicConfigCode = `export default {
 	restura: {
-		authToken: 'my-secret-token'
+		authToken: process.env.RESTURA_AUTH_TOKEN
 	},
 	logger: {
 		level: 'info'
@@ -36,7 +36,7 @@ export const basicConfigCode = `export default {
 export const jsdocConfigCode = `const config = {
 	/** @type {import('@restura/core').ResturaConfigSchema} */
 	restura: {
-		authToken: 'my-secret-token'
+		authToken: process.env.RESTURA_AUTH_TOKEN
 	},
 	/** @type {import('@restura/core').LoggerConfigSchema} */
 	logger: {
@@ -45,7 +45,6 @@ export const jsdocConfigCode = `const config = {
 };
 
 export default config;`;
-
 
 <Aside type="tip">
 You can add JSDoc type annotations to get autocomplete in your editor.
@@ -59,7 +58,7 @@ Configuration for the Restura engine itself.
 
 ```javascript
 restura: {
-  authToken: 'my-secret-token',
+  authToken: process.env.RESTURA_AUTH_TOKEN,
   sendErrorStackTrace: false,
   schemaFilePath: '/path/to/restura.schema.json',
   customApiFolderPath: '/path/to/api',
@@ -81,11 +80,16 @@ restura: {
 
 ### authToken
 
-The `authToken` secures the Restura admin API. The Restura UI sends this token when fetching or updating your schema. Keep this secret and use a strong value in production.
+The `authToken` secures the Restura admin API. The Restura UI sends this token when fetching or updating your schema. Treat it like a password: anyone who has it can read and replace your schema and run SQL against your database.
+
+- Generate a long random value, for example with `openssl rand -hex 32`. Never use a short or example value, in any environment.
+- Read it from an environment variable, and keep it out of source control.
+- Don't add a fallback such as `|| 'dev-token'`: if the variable is missing, Restura should refuse to start rather than run with a guessable token.
+- Use a different token for each environment, and limit who can reach `/restura/*`, for example to your VPN.
 
 ```javascript
 restura: {
-	authToken: process.env.RESTURA_AUTH_TOKEN || 'dev-token'
+	authToken: process.env.RESTURA_AUTH_TOKEN;
 }
 ```
 
@@ -95,7 +99,7 @@ When previewing schema changes, Restura can create a temporary "scratch" databas
 
 ```javascript
 restura: {
-  authToken: 'secret',
+  authToken: process.env.RESTURA_AUTH_TOKEN,
   scratchDatabaseSuffix: 'john'  // Creates scratch DB like: myapp_scratch_john
 }
 ```
@@ -106,7 +110,7 @@ Logging configuration using [PinoJS](https://github.com/pinojs/pino) under the h
 
 ```javascript
 logger: {
-	level: 'info'
+	level: 'info';
 }
 ```
 
@@ -166,7 +170,7 @@ A typical development configuration:
 const config = {
 	/** @type {import('@restura/core').ResturaConfigSchema} */
 	restura: {
-		authToken: process.env.RESTURA_AUTH_TOKEN || 'dev-secret',
+		authToken: process.env.RESTURA_AUTH_TOKEN,
 		sendErrorStackTrace: true,
 		scratchDatabaseSuffix: 'local'
 	},
@@ -204,7 +208,7 @@ You can reference environment variables for sensitive values:
 
 ```javascript
 restura: {
-	authToken: process.env.RESTURA_AUTH_TOKEN
+	authToken: process.env.RESTURA_AUTH_TOKEN;
 }
 ```
 

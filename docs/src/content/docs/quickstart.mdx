@@ -47,23 +47,23 @@ const app = express();
 
 // Create a PostgreSQL connection pool
 const pool = new PsqlPool({
-	host: "<host>", // Replace with your database host
-	port: 5432, // Replace with your database port (typically 5432)
-	user: "<user>", // Replace with your database user
-	password: "<password>", // Replace with your database password
-	database: "<database>", // Replace with your database name
+host: "<host>", // Replace with your database host
+port: 5432, // Replace with your database port (typically 5432)
+user: "<user>", // Replace with your database user
+password: "<password>", // Replace with your database password
+database: "<database>", // Replace with your database name
 });
 
 // Define an authentication handler
 const authHandler = async (req: RsRequest<unknown>, res: RsResponse<unknown>, onValid: OnValidAuthenticationCallback) => {
-	onValid({ role: 'user', scopes: [] });
+onValid({ role: 'user', scopes: [] });
 };
 
 // Initialize Restura
 await restura.init(app, authHandler, pool);
 
 app.listen(3001, () => { // This is the default port for the Restura Engine
-	console.log('Server is running on port 3001');
+console.log('Server is running on port 3001');
 });
 `;
 
@@ -75,25 +75,26 @@ const app = express();
 
 // Create a PostgreSQL connection pool
 const pool = new PsqlPool({
-	host: "<host>", // Replace with your database host
-	port: 5432, // Replace with your database port (typically 5432)
-	user: "<user>", // Replace with your database user
-	password: "<password>", // Replace with your database password
-	database: "<database>", // Replace with your database name
+host: "<host>", // Replace with your database host
+port: 5432, // Replace with your database port (typically 5432)
+user: "<user>", // Replace with your database user
+password: "<password>", // Replace with your database password
+database: "<database>", // Replace with your database name
 });
 
 // Define an authentication handler
 const authHandler = async (req, res, onValid) => {
-	onValid({ role: 'user', scopes: [] });
+onValid({ role: 'user', scopes: [] });
 };
 
 // Initialize Restura
 (async () => {
-	await restura.init(app, authHandler, pool);
+await restura.init(app, authHandler, pool);
 
-	app.listen(3001, () => { // This is the default port for the Restura Engine
-		console.log('Server is running on port 3001');
-	});
+    app.listen(3001, () => { // This is the default port for the Restura Engine
+    	console.log('Server is running on port 3001');
+    });
+
 })();
 `;
 
@@ -172,12 +173,27 @@ export default {
         level: "info" // Default log level is info
     },
     restura: {
-       authToken: "12345" // This is the auth token used by the visual editor to update the schema
+       authToken: process.env.RESTURA_AUTH_TOKEN // Used by the visual editor to update the schema
     }
 }
 `;
 
 <Code code={resturaConfigCode} lang="javascript" title="restura.config.mjs" />
+
+<Aside type="caution">
+	The `authToken` controls who can read and change your schema, so treat it like a password. Never use a short or
+	example value, and never commit it. Generate a long random one, for example with `openssl rand -hex 32`, and put it in
+	a `.env` file that is not committed:
+
+    ```bash title=".env"
+    # Replace with the output of: openssl rand -hex 32
+    RESTURA_AUTH_TOKEN=
+    ```
+
+    Then load that file when you start your app, for example `node --env-file=.env app.js` (Node 20.6 or later). Restura
+    refuses to start if the token is missing.
+
+</Aside>
 
 ## Run the Restura Engine
 
