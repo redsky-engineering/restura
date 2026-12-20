@@ -7,7 +7,7 @@ const config = {
 	},
 	/** @type {import('@restura/core').ResturaConfigSchema} */
 	restura: {
-		authToken: '12345',
+		authToken: process.env.RESTURA_AUTH_TOKEN, // set in .env; see .env.example
 		scratchDatabaseSuffix: 'josh'
 	}
 };

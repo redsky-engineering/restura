@@ -142,7 +142,7 @@ export default {
 	generatedTypesPath: './src/generated',
 	customApiFolderPath: './src/api',
 	fileTempCachePath: './tmp',
-	authToken: 'your-restura-admin-token',
+	authToken: process.env.RESTURA_AUTH_TOKEN, // a long random value, e.g. `openssl rand -hex 32`
 	scratchDatabaseSuffix: '_scratch'
 };
 ```
