@@ -338,8 +338,14 @@ class ResturaEngine {
 				if (err) {
 					logger.warn('Multer error: ' + err);
 					reject(err);
+					return;
 				}
-				if (req.body['data']) req.body = JSON.parse(req.body['data']);
+				try {
+					if (req.body['data']) req.body = JSON.parse(req.body['data']);
+				} catch {
+					reject(new RsError('BAD_REQUEST', 'The multipart `data` field must be valid JSON'));
+					return;
+				}
 				resolve();
 			});
 		});
